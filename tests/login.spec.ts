@@ -1,21 +1,40 @@
 import { test, expect } from '@playwright/test';
-import { successfulLogin } from './common-utils';
+import { login } from './common-utils';
+import { users } from '../test-data/users.ts';
 
-test('successful log in', async ({ page }) => {
-    await successfulLogin(page);
+test('successful log in - standard user', async ({ page }) => {
+
+    await login(
+        page,
+        users.standardUser.username,
+        users.standardUser.password
+    );
+
+    await expect(page.getByText('Products')).toBeVisible();
+});
+
+test('wrong username', async ({ page }) => {
+
+    await login(
+        page,
+        users.wrongUsername.username,
+        users.wrongUsername.password
+    )
+
+    await expect(page.getByText('Epic sadface: Username and password do not match any user in this service')).toBeVisible();
 });
 
 test('wrong password', async ({ page }) => {
-    await page.goto('https://www.saucedemo.com/');
 
-    await expect(page).toHaveTitle('Swag Labs');
-
-    await page.getByPlaceholder('username').fill('standard_user');
-
-    await page.getByPlaceholder('password').fill('secret_sauce ');
-        await page.getByRole('button', { name: 'Login' }).click({
-        timeout: 1000
-    });
+    await login(
+        page,
+        users.wrongPassword.username,
+        users.wrongPassword.password
+    )
 
     await expect(page.getByText('Epic sadface: Username and password do not match any user in this service')).toBeVisible();
+});
+
+test('locked out user', async ({ page }) => {
+
 });

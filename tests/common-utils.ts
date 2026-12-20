@@ -17,5 +17,4 @@ export async function successfulLogin(
         timeout: 5000
     });
 
-    await expect(page).toHaveTitle('Swag Labs');
 };
