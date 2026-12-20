@@ -1,6 +1,6 @@
 import { test, Page, expect } from '@playwright/test';
 
-export async function successfulLogin(
+export async function login(
     page: Page,
     username: string,
     password: string

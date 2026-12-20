@@ -9,16 +9,6 @@ export const users = {
         password: 'secret_sauce'
     },
 
-    problemUser: {
-        username: 'problem_user',
-        password: 'secret_sauce'
-    },
-
-    performanceUser: {
-        username: 'performance_glitch_user',
-        password: 'secret_sauce'
-    },
-
     wrongUsername: {
         username: 'wrong_user',
         password: 'secret_sauce'
